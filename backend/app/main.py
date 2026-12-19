@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 import os
 
-from app.database import init_db, UPLOAD_DIR
+from app.database import get_conn, init_db, UPLOAD_DIR
 from app.routers import (
     user, speech, essay, practice, wrong_question, system,
     vision, vocab, gamify, learn,
@@ -36,9 +36,31 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def cache_frontend_assets(request: Request, call_next):
+    """让 Vercel CDN 缓存公开的首页与静态资源，API 响应保持不缓存。"""
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.startswith("/static/"):
+        response.headers["Cache-Control"] = (
+            "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400"
+        )
+    return response
+
+
 @app.on_event("startup")
 def startup():
-    init_db()
+    # 云端数据库首次初始化后，后续冷启动只做一次轻量检查，避免重复建表。
+    conn = None
+    try:
+        conn = get_conn()
+        try:
+            conn.execute("SELECT 1 FROM users LIMIT 1").fetchone()
+        except Exception:
+            init_db()
+    finally:
+        if conn is not None:
+            conn.close()
     os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 
