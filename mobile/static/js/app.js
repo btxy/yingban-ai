@@ -7,8 +7,8 @@
 /* ---------------- 环境配置 ---------------- */
 const IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform &&
                      window.Capacitor.isNativePlatform());
-// 真机 APP：默认连接云端后端（Render 免费服务）；连不上时可在「设置-服务器地址」里改成新地址。
-const DEFAULT_SERVER = IS_NATIVE ? "https://yingban-ai.onrender.com" : "";
+// 真机 APP：默认连接正式云端后端；网络较慢时可稍等，或在「服务器设置」里更换地址。
+const DEFAULT_SERVER = IS_NATIVE ? "https://app.yingban-ai-btxy.freeddns.org" : "";
 
 const Config = {
   get server() {
@@ -1534,12 +1534,12 @@ const App = {
   openServerSetting() {
     this.openModal("服务器设置", `
       <div class="result-block blue" style="font-size:12px">
-        APP 默认连接云端服务，任何网络都能用。首次使用请稍等约 1 分钟（免费云端休眠唤醒）。
-        若提示连接失败，在下方填写新的云端地址（形如 <b>https://xxx.onrender.com</b>）
-        或局域网地址（<b>http://192.168.x.x:8000</b>）。笔记本浏览器留空即可（自动用同源地址）。
+        APP 默认连接正式云端服务，手机联网即可使用。首次使用如稍慢请稍等几秒（免费云端冷启动）。
+        若需要更换服务器，在下方填写新的云端地址或局域网地址（<b>http://192.168.x.x:8000</b>）。
+        笔记本浏览器留空即可（自动用同源地址）。
       </div>
       <div class="form-row" style="margin-top:12px"><label>服务器地址</label>
-        <input id="serverUrl" value="${esc(Config.server)}" placeholder="https://xxx.onrender.com" /></div>
+        <input id="serverUrl" value="${esc(Config.server)}" placeholder="https://app.yingban-ai-btxy.freeddns.org" /></div>
       <button class="btn btn-primary btn-block" onclick="App.saveServer()">保存并测试连接</button>`);
   },
   async saveServer() {
