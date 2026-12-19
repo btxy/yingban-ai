@@ -1,0 +1,24 @@
+{
+  "name": "yingban-ai-mobile",
+  "version": "2.0.0",
+  "description": "英伴 AI - 智能英语学习陪练移动 APP（Capacitor 混合应用）",
+  "private": true,
+  "scripts": {
+    "build:android": "cap sync android && cap open android",
+    "build:ios": "cap sync ios && cap open ios",
+    "serve": "npx serve . -l 3000"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/camera": "^6.0.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "英伴 AI · 智能英语学习陪练",
+  "short_name": "英伴AI",
+  "description": "AI 口语陪练、作文批改、识图背单词、游戏化学习",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F7FB",
+  "theme_color": "#4F46E5",
+  "icons": [
+    { "src": "static/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="智能英语学习陪练 APP - AI 口语、作文批改、识图背单词、游戏化学习" />
+  <title>英伴 AI · 智能英语陪练</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="static/css/app.css" />
+</head>
+<body>
+  <!-- 启动加载 -->
+  <div id="splash" class="splash">
+    <div class="splash-logo">AI</div>
+    <div class="splash-title">英伴 AI</div>
+    <div class="splash-sub">智能英语学习陪练</div>
+    <div class="splash-spinner"></div>
+  </div>
+
+  <!-- ========== 登录 / 注册 ========== -->
+  <div id="authView" class="auth-view hidden">
+    <div class="auth-hero">
+      <div class="auth-hero-logo">AI</div>
+      <h1>英伴 AI</h1>
+      <p>让每一次练习都有反馈</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">登录</button>
+        <button class="auth-tab" data-tab="register">注册</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label>用户名</label>
+          <input id="loginUser" type="text" placeholder="请输入用户名" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <input id="loginPwd" type="password" placeholder="请输入密码" autocomplete="current-password" required />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">登 录</button>
+        <div class="form-error" id="loginError"></div>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <div class="field">
+          <label>用户名</label>
+          <input id="regUser" type="text" placeholder="至少 2 位" required />
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <input id="regPwd" type="password" placeholder="至少 6 位" required />
+        </div>
+        <div class="field">
+          <label>姓名</label>
+          <input id="regName" type="text" placeholder="选填" />
+        </div>
+        <div class="field">
+          <label>班级</label>
+          <input id="regGrade" type="text" placeholder="如：软件工程2301班" />
+        </div>
+        <div class="field">
+          <label>英语水平</label>
+          <select id="regLevel">
+            <option value="四级">四级</option>
+            <option value="六级">六级</option>
+            <option value="考研英语">考研英语</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">注 册</button>
+        <div class="form-error" id="regError"></div>
+      </form>
+      <div class="auth-hint">演示账号：student / teacher / admin，密码 123456</div>
+      <button class="server-link" onclick="App.openServerSetting()">⚙️ 服务器设置</button>
+    </div>
+  </div>
+
+  <!-- ========== 主应用 ========== -->
+  <div id="appView" class="app-view hidden">
+    <!-- 桌面端侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-icon">AI</span>
+        <div>
+          <div class="brand-name">英伴 AI</div>
+          <div class="brand-sub">English Practice</div>
+        </div>
+      </div>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-footer">
+        <button class="side-logout" onclick="App.logout()">🚪 退出登录</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" onclick="App.toggleSidebar()" aria-label="菜单">☰</button>
+        <div class="page-heading">
+          <div class="page-title" id="pageTitle">学习首页</div>
+          <div class="page-subtitle" id="pageSubtitle">今天也要加油哦</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="streak-pill" id="streakPill" onclick="App.navigate('checkin')">🔥 <span>0</span></div>
+          <button class="avatar-btn" onclick="App.navigate('profile')" id="avatarBtn">🧑‍🎓</button>
+        </div>
+      </header>
+      <main class="page-content" id="pageContent"></main>
+    </div>
+
+    <!-- 手机端底部导航 -->
+    <nav class="tabbar" id="tabbar"></nav>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div id="modalMask" class="modal-mask hidden" onclick="App.closeModal(event)">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head">
+        <span id="modalTitle">提示</span>
+        <button class="modal-close" onclick="App.closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="achieveToast" class="achieve-toast hidden"></div>
+
+  <script src="static/vendor/tesseract/tesseract.min.js"></script>
+  <script src="static/js/app.js"></script>
+</body>
+</html>

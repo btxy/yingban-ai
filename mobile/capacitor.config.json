@@ -1,0 +1,24 @@
+{
+  "appId": "com.yingban.english",
+  "appName": "英伴AI",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {
+    "Camera": {
+      "quality": 85,
+      "allowEditing": false
+    },
+    "StatusBar": {
+      "style": "DEFAULT",
+      "backgroundColor": "#4F46E5"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#4F46E5",
+      "showSpinner": true
+    }
+  }
+}
