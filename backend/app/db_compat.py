@@ -14,7 +14,7 @@
 本模块自动切换到 PostgreSQL 模式，在 SQL 交给驱动前翻译上述方言，并把
 返回结果包装成同时支持下标与列名访问的 Row 对象（行为等同 sqlite3.Row）。
 
-这样，本地/答辩笔记本使用零配置 SQLite；部署到 Render + Neon 时使用
+这样，本地/答辩笔记本使用零配置 SQLite；部署到 Vercel + Neon 时使用
 持久化的 PostgreSQL，业务代码零改动。
 """
 import os
